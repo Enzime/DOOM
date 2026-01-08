@@ -823,6 +823,21 @@ A_BFGsound
 }
 
 
+//
+// A_FireTrumpet
+// Squidward blows his trumpet and shoots a Spongebob!
+//
+void
+A_FireTrumpet
+( player_t*	player,
+  pspdef_t*	psp )
+{
+    S_StartSound (player->mo, sfx_sklatk);  // Trumpet sound!
+    P_SetMobjState (player->mo, S_PLAY_ATK2);
+    P_SpawnPlayerMissile (player->mo, MT_SPONGEBOB);
+}
+
+
 
 //
 // P_SetupPsprites

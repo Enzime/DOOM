@@ -188,9 +188,10 @@ typedef enum
     wp_bfg,
     wp_chainsaw,
     wp_supershotgun,
+    wp_trumpet,	// Squidward's trumpet - shoots Spongebob!
 
     NUMWEAPONS,
-    
+
     // No pending weapon change.
     wp_nochange
 

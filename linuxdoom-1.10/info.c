@@ -130,6 +130,7 @@ void A_BrainSpit();
 void A_SpawnSound();
 void A_SpawnFly();
 void A_BrainExplode();
+void A_FireTrumpet();
 
 
 state_t	states[NUMSTATES] = {
@@ -1099,7 +1100,20 @@ state_t	states[NUMSTATES] = {
     {SPR_TLP2,32768,4,{NULL},S_TECH2LAMP2,0,0},	// S_TECH2LAMP
     {SPR_TLP2,32769,4,{NULL},S_TECH2LAMP3,0,0},	// S_TECH2LAMP2
     {SPR_TLP2,32770,4,{NULL},S_TECH2LAMP4,0,0},	// S_TECH2LAMP3
-    {SPR_TLP2,32771,4,{NULL},S_TECH2LAMP,0,0}	// S_TECH2LAMP4
+    {SPR_TLP2,32771,4,{NULL},S_TECH2LAMP,0,0},	// S_TECH2LAMP4
+    // Squidward's Trumpet weapon states (reusing plasma gun sprites)
+    {SPR_PLSG,0,1,{A_WeaponReady},S_TRUMPET,0,0},	// S_TRUMPET
+    {SPR_PLSG,0,1,{A_Lower},S_TRUMPETDOWN,0,0},	// S_TRUMPETDOWN
+    {SPR_PLSG,0,1,{A_Raise},S_TRUMPETUP,0,0},	// S_TRUMPETUP
+    {SPR_PLSG,0,3,{A_FireTrumpet},S_TRUMPET2,0,0},	// S_TRUMPET1
+    {SPR_PLSG,1,20,{NULL},S_TRUMPET3,0,0},	// S_TRUMPET2
+    {SPR_PLSG,0,0,{A_ReFire},S_TRUMPET,0,0},	// S_TRUMPET3
+    // Spongebob projectile states (reusing lost soul sprites - flying thing!)
+    {SPR_SKUL,32768,6,{NULL},S_SPONGEBOB2,0,0},	// S_SPONGEBOB1
+    {SPR_SKUL,32769,6,{NULL},S_SPONGEBOB1,0,0},	// S_SPONGEBOB2
+    {SPR_SKUL,32770,6,{NULL},S_SPONGEBOBX2,0,0},	// S_SPONGEBOBX1
+    {SPR_SKUL,32771,6,{NULL},S_SPONGEBOBX3,0,0},	// S_SPONGEBOBX2
+    {SPR_SKUL,32772,6,{NULL},S_NULL,0,0}	// S_SPONGEBOBX3
 };
 
 
@@ -4664,6 +4678,32 @@ mobjinfo_t mobjinfo[NUMMOBJTYPES] = {
 	0,		// damage
 	sfx_None,		// activesound
 	MF_NOBLOCKMAP,		// flags
+	S_NULL		// raisestate
+    },
+
+    {		// MT_SPONGEBOB - Spongebob projectile from Squidward's trumpet!
+	-1,		// doomednum
+	S_SPONGEBOB1,		// spawnstate
+	1000,		// spawnhealth
+	S_NULL,		// seestate
+	sfx_sklatk,		// seesound (skull attack sound - it's flying at you!)
+	8,		// reactiontime
+	sfx_None,		// attacksound
+	S_NULL,		// painstate
+	0,		// painchance
+	sfx_None,		// painsound
+	S_NULL,		// meleestate
+	S_NULL,		// missilestate
+	S_SPONGEBOBX1,		// deathstate
+	S_NULL,		// xdeathstate
+	sfx_firxpl,		// deathsound
+	20*FRACUNIT,		// speed
+	16*FRACUNIT,		// radius
+	16*FRACUNIT,		// height
+	100,		// mass
+	25,		// damage - Spongebob packs a punch!
+	sfx_None,		// activesound
+	MF_NOBLOCKMAP|MF_MISSILE|MF_DROPOFF|MF_NOGRAVITY,		// flags
 	S_NULL		// raisestate
     }
 };

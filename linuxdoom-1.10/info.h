@@ -1140,6 +1140,19 @@ typedef enum
     S_TECH2LAMP2,
     S_TECH2LAMP3,
     S_TECH2LAMP4,
+    // Squidward's Trumpet weapon states
+    S_TRUMPET,
+    S_TRUMPETDOWN,
+    S_TRUMPETUP,
+    S_TRUMPET1,
+    S_TRUMPET2,
+    S_TRUMPET3,
+    // Spongebob projectile states
+    S_SPONGEBOB1,
+    S_SPONGEBOB2,
+    S_SPONGEBOBX1,
+    S_SPONGEBOBX2,
+    S_SPONGEBOBX3,
     NUMSTATES
 } statenum_t;
 
@@ -1298,6 +1311,7 @@ typedef enum {
     MT_MISC84,
     MT_MISC85,
     MT_MISC86,
+    MT_SPONGEBOB,	// Spongebob projectile from Squidward's trumpet
     NUMMOBJTYPES
 
 } mobjtype_t;

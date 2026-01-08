@@ -126,7 +126,16 @@ weaponinfo_t	weaponinfo[NUMWEAPONS] =
 	S_DSGUN,
 	S_DSGUN1,
 	S_DSGUNFLASH1
-    },	
+    },
+    {
+	// Squidward's trumpet - shoots Spongebob!
+	am_noammo,	// Unlimited Spongebobs!
+	S_TRUMPETUP,
+	S_TRUMPETDOWN,
+	S_TRUMPET,
+	S_TRUMPET1,
+	S_NULL		// No muzzle flash
+    },
 };
 
 
